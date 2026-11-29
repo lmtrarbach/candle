@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-11-29
 
 - **Candle in ten languages.** English, French, Spanish, Portuguese (Brazil),
   German, Italian, Dutch, Hindi, Simplified Chinese and Japanese (horizontal
@@ -9,6 +9,9 @@
 - **Word counts in Chinese and Japanese.** Written without spaces, each
   character now counts as a word, as in word processors, so goals and streaks
   work.
+- **What you tell Lighter is kept.** Candle now offers the versions the Lighter
+  app saves, as it does with changes made on the web, so its next backup no
+  longer leaves those details out.
 
 ## 0.3.1 — 2026-10-31
 
