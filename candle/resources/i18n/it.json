@@ -614,5 +614,12 @@
  "You've used this month's {editor_monthly} messages with Lighter. They renew on the 1st.": "Hai usato i {editor_monthly} messaggi di questo mese con Lighter. Si rinnovano il 1°.",
  "“{x1}” isn't an email address.": "«{x1}» non è un indirizzo email.",
  "&Account": "&Account",
- "e.g. 1888-08-31 03:40": "es. 1888-08-31 03:40"
+ "e.g. 1888-08-31 03:40": "es. 1888-08-31 03:40",
+ "Help improve Candle": "Aiuta a migliorare Candle",
+ "May Candle send anonymous usage statistics? For each day you use it, it tells the Candle service how many minutes you spent writing and how many words you added, with Candle's version and your system. Never your name, your files or a word of your writing. You can change your mind at any time in Help → Share anonymous usage statistics. <a href='{url}'>Privacy policy</a>": "Candle può inviare statistiche d'uso anonime? Per ogni giorno in cui lo usi, comunica al servizio di Candle quanti minuti hai scritto e quante parole hai aggiunto, con la versione di Candle e il tuo sistema. Mai il tuo nome, i tuoi file o una parola di ciò che scrivi. Puoi cambiare idea in qualsiasi momento da Aiuto → Condividi statistiche d'uso anonime. <a href='{url}'>Informativa sulla privacy</a>",
+ "Share statistics": "Condividi statistiche",
+ "Don't share": "Non condividere",
+ "Candle is free and has no ads. If it helps you write, you can support it with a donation.": "Candle è gratuito e senza pubblicità. Se ti aiuta a scrivere, puoi sostenerlo con una donazione.",
+ "Not now": "Non ora",
+ "Share anonymous &usage statistics": "Condividi statistiche d'&uso anonime"
 }

@@ -1,20 +1,48 @@
 # Candle privacy policy
 
-*Last updated: 28 October 2026*
+*Last updated: 30 November 2026*
 
 Candle (also published as "Candle Writer") is a novel-writing app. This policy
 covers every version of it: the Microsoft Store, Snap Store, GitHub downloads
 and source code.
 
-## Without an account, Candle collects no data
+## Without an account, Candle collects nothing unless you agree
 
 You don't need an account to use Candle. If you don't sign in:
 
-- Candle has **no analytics**, **no tracking**, **no ads** and **no crash
-  reporting**.
-- Candle **never connects to the internet**. The only way it opens a web page is
-  when you click a link in its About window, which opens in your own browser.
-- Nothing you write is sent to the developer or to anyone else.
+- Candle has **no tracking**, **no ads** and **no crash reporting**.
+- **Usage statistics are off until you say yes.** The first time Candle opens,
+  it asks whether it may share anonymous usage statistics. If you say no, or
+  don't answer, Candle **never connects to the internet**, and the only way it
+  opens a web page is when you click a link, which opens in your own browser.
+- Nothing you write is ever sent to the developer or to anyone else.
+
+## Anonymous usage statistics (only if you agree)
+
+They tell the developer whether people who install Candle go on to write with
+it, and for how long, so its time goes where it helps. If you say yes, Candle
+sends Candle's service, about once an hour while it's open and when you close
+it:
+
+- **For each day you use Candle:** the minutes you spent writing (while its
+  window is in front and you typed, clicked or scrolled in the last two
+  minutes), the number of words you added, and how many times you opened it.
+- **About this copy of Candle:** a random install id made by Candle on your
+  computer (not linked to an account, your name or your computer), the day it
+  was first opened, its version, your system (Windows, Linux or macOS), how it
+  was installed (for example Microsoft Store or Snap Store) and the language
+  it's shown in.
+
+Never your name, email, project titles, file names or a word of your writing.
+They're kept in Google Cloud Firestore, apart from accounts, for up to two
+years, and used only to count how Candle is used, never for advertising.
+Candle's service doesn't store your network address with them (Google
+Cloud's request logs, below, keep it for a short time).
+
+**Changing your mind:** **Help → Share anonymous usage statistics** turns them
+on or off at any time; turning them off deletes the days waiting to be sent.
+To have the statistics already sent deleted, email the address below with
+your install id (it's `usage/install` in Candle's settings).
 
 ## What Candle stores on your computer
 
@@ -23,7 +51,9 @@ You don't need an account to use Candle. If you don't sign in:
   data folder and keeps the last 10 copies. **Help → About Candle** shows that
   folder.
 - **Settings:** your theme and a list of recently opened projects, kept in your
-  user settings. If you sign in to Candle Premium, your email address and a
+  user settings, with your answer about usage statistics and the time you've
+  spent writing in Candle (which decides when Candle shows a note about
+  donations; it never leaves your computer unless you share statistics). If you sign in to Candle Premium, your email address and a
   sign-in token are kept there too, until you sign out.
 
 You can delete any of these at any time. Uninstalling Candle removes its

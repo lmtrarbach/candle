@@ -165,7 +165,12 @@ password, then hands you back to the app.
 
 Help with an account, Premium or a payment: <luthiano.trarbach@proton.me>.
 
-Without an account, Candle never connects to the internet. The service behind
+Without an account, Candle connects to the internet only if you agree to share
+anonymous usage statistics: the first time it opens, it asks. With a yes, it
+sends, for each day you use it, the minutes you spent writing, the words you
+added and how many times you opened it, with a random install id, its version,
+your system and language; never your name, files or writing (`candle/usage.py`;
+**Help → Share anonymous usage statistics** changes your answer). The service behind
 this (a small API on Google Cloud Run, with backups in Cloud Storage) lives in
 its own repository.
 

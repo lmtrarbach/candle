@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Anonymous usage statistics, only if you agree.** The first time it opens,
+  Candle asks whether it may share how many minutes you write each day, the
+  words you add and how often you open it (never your writing, files or name).
+  **Help → Share anonymous usage statistics** changes your answer.
+- **A note about donations.** After about ten hours of writing, a thin strip at
+  the top of the window says Candle is free and how to support it. Close it and
+  it stays away for a month. It never shows in full view or focus mode.
+
 ## 0.4.0 — 2026-11-29
 
 - **Candle in ten languages.** English, French, Spanish, Portuguese (Brazil),

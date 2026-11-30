@@ -605,5 +605,12 @@
  "You've used this month's {editor_monthly} messages with Lighter. They renew on the 1st.": "你已用完本月与 Lighter 的 {editor_monthly} 条消息。每月 1 日重置。",
  "“{x1}” isn't an email address.": "“{x1}”不是邮箱地址。",
  "&Account": "账户(&A)",
- "e.g. 1888-08-31 03:40": "例如：1888-08-31 03:40"
+ "e.g. 1888-08-31 03:40": "例如：1888-08-31 03:40",
+ "Help improve Candle": "帮助改进 Candle",
+ "May Candle send anonymous usage statistics? For each day you use it, it tells the Candle service how many minutes you spent writing and how many words you added, with Candle's version and your system. Never your name, your files or a word of your writing. You can change your mind at any time in Help → Share anonymous usage statistics. <a href='{url}'>Privacy policy</a>": "Candle 可以发送匿名使用统计吗？在你使用它的每一天，它会告诉 Candle 服务你写作了多少分钟、添加了多少字，以及 Candle 的版本和你的系统。绝不包括你的姓名、你的文件或你所写的任何一个字。你可以随时在“帮助 → 分享匿名使用统计”中改变主意。<a href='{url}'>隐私政策</a>",
+ "Share statistics": "分享统计",
+ "Don't share": "不分享",
+ "Candle is free and has no ads. If it helps you write, you can support it with a donation.": "Candle 免费且没有广告。如果它对你的写作有帮助，你可以通过捐赠来支持它。",
+ "Not now": "以后再说",
+ "Share anonymous &usage statistics": "分享匿名使用统计(&U)"
 }
