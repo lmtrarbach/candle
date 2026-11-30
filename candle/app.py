@@ -9,11 +9,11 @@ from PySide6.QtGui import (
     QAction, QActionGroup, QColor, QDesktopServices, QIcon, QKeySequence, QPalette, QShortcut,
 )
 from PySide6.QtWidgets import (
-    QApplication, QFileDialog, QHBoxLayout, QInputDialog, QLabel, QListWidget, QListWidgetItem,
-    QMainWindow, QMessageBox, QPushButton, QStackedWidget, QStyleFactory, QVBoxLayout, QWidget,
+    QApplication, QFileDialog, QFrame, QHBoxLayout, QInputDialog, QLabel, QListWidget, QListWidgetItem,
+    QMainWindow, QMessageBox, QPushButton, QStackedWidget, QStyleFactory, QToolButton, QVBoxLayout, QWidget,
 )
 
-from . import __version__, cloud, coach, i18n, sync
+from . import __version__, cloud, coach, i18n, sync, usage
 from .about import AboutDialog
 from .account import AccountDialog, PremiumDialog, RestoreDialog, SignInDialog, run_async
 from .db import Project
@@ -30,6 +30,7 @@ EXTENSION = ".candle"
 FILE_FILTER = t("Candle projects ({pattern})", pattern=f"*{EXTENSION}")
 MAX_RECENT = 8
 ICON = Path(__file__).parent / "resources" / "candle.png"
+PRIVACY_URL = "https://github.com/lmtrarbach/candle/blob/main/PRIVACY.md"
 
 THEMES = {
     "light": {
@@ -69,6 +70,8 @@ QWidget {{ font-size: 10.5pt; }}
 #weekMark {{ font-size: 15pt; color: {muted}; }}
 #welcomeTitle {{ font-size: 40pt; font-family: "Noto Serif", "Georgia", serif; color: {accent}; }}
 #welcomeTag {{ font-size: 13pt; color: {muted}; }}
+#banner {{ background: {alt}; border: none; border-bottom: 1px solid {border}; }}
+#banner QToolButton {{ border: none; color: {muted}; font-size: 13pt; padding: 0 6px; }}
 QPushButton {{ padding: 5px 12px; }}
 QPushButton#primary {{ background: {accent}; color: {paper}; border: none; border-radius: 4px;
                        padding: 8px 18px; font-weight: 600; }}
@@ -215,7 +218,21 @@ class MainWindow(QMainWindow):
         self.central = QStackedWidget()
         self.central.addWidget(self.welcome)
         self.central.addWidget(workspace)
-        self.setCentralWidget(self.central)
+        self.banner = self._build_banner()
+        main = QWidget()
+        ml = QVBoxLayout(main)
+        ml.setContentsMargins(0, 0, 0, 0)
+        ml.setSpacing(0)
+        ml.addWidget(self.banner)
+        ml.addWidget(self.central, 1)
+        self.setCentralWidget(main)
+
+        # Anonymous usage statistics, if the writer agrees (see usage.py), and the
+        # time spent writing that brings up the donation strip.
+        self.usage = usage.Usage(self.settings)
+        self.usage.opened()
+        self.tracker = usage.Tracker(self, self.usage, run_async)
+        self._update_banner()
 
         self.save_label = QLabel()
         self.save_label.setObjectName("hint")
@@ -308,6 +325,11 @@ class MainWindow(QMainWindow):
         help_ = bar.addMenu(t("&Help"))
         help_.addAction(t("&Keyboard shortcuts"), self._shortcuts)
         help_.addAction(t("&Support Candle ♥"), self.show_about)
+        if cloud.configured():
+            self.usage_action = help_.addAction(t("Share anonymous &usage statistics"))
+            self.usage_action.setCheckable(True)
+            self.usage_action.setChecked(self.settings.value("usage/consent", "") == usage.YES)
+            self.usage_action.toggled.connect(self.set_usage_sharing)
         help_.addAction(t("&About Candle"), self.show_about)
 
     def set_language(self, code):
@@ -378,6 +400,7 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, t("Could not open project"), f"{path}\n\n{exc}")
             return
         self.project = project
+        self.tracker.project_opened(project)
         self._saved_at = None
         self.settings.setValue("last_dir", str(Path(path).parent))
         self._remember(path)
@@ -398,10 +421,12 @@ class MainWindow(QMainWindow):
             return
         self.leave_expanded_views()
         self.flush()
+        self.tracker.count_words()
         for _, view in self.views:
             view.set_project(None)
         self.project.close()
         self.project = None
+        self.tracker.project_opened(None)
         self._show_welcome()
 
     def _show_welcome(self):
@@ -443,6 +468,7 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self, event):
         self.close_project()
+        self.tracker.send(timeout=5)
         # Let a cloud upload that's under way finish.
         QThreadPool.globalInstance().waitForDone(15_000)
         event.accept()
@@ -752,6 +778,7 @@ class MainWindow(QMainWindow):
         self.statusBar().setVisible(not self.focus_mode)
         self.chapters_view.set_view(self.full_view, self.focus_mode)
         self.full_view_action.setChecked(self.full_view)
+        self._update_banner()
         if self.full_view or self.focus_mode:
             self.chapters_view.scene_panel.editor.edit.setFocus()
 
@@ -813,6 +840,77 @@ class MainWindow(QMainWindow):
     def show_about(self):
         AboutDialog(ICON, self.backup_dir(), self).exec()
 
+    # -- usage statistics and the donation strip ----------------------------
+    def ask_usage_consent(self):
+        """Once, after the window first opens: may Candle send anonymous usage statistics?"""
+        if not cloud.configured() or self.usage.consent:
+            return
+        box = QMessageBox(self)
+        box.setWindowTitle(t("Help improve Candle"))
+        box.setIcon(QMessageBox.Icon.Question)
+        box.setTextFormat(Qt.TextFormat.RichText)
+        box.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)   # the link opens
+        box.setText("<b>" + t("Help improve Candle") + "</b>")
+        box.setInformativeText(t(
+            "May Candle send anonymous usage statistics? For each day you use it, it tells the Candle service how many "
+            "minutes you spent writing and how many words you added, with Candle's version and your system. "
+            "Never your name, your files or a word of your writing. You can change your mind at any time in "
+            "Help → Share anonymous usage statistics. <a href='{url}'>Privacy policy</a>", url=PRIVACY_URL))
+        share = box.addButton(t("Share statistics"), QMessageBox.ButtonRole.AcceptRole)
+        box.addButton(t("Don't share"), QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(share)
+        box.exec()
+        self.set_usage_sharing(box.clickedButton() is share)
+
+    def set_usage_sharing(self, on):
+        was = self.usage.consent
+        self.usage.consent = usage.YES if on else usage.NO
+        if on and was != usage.YES:
+            self.usage.opened()          # this launch counts too
+            self.tracker.send()
+        action = getattr(self, "usage_action", None)
+        if action is not None and action.isChecked() != on:
+            action.blockSignals(True)
+            action.setChecked(on)
+            action.blockSignals(False)
+
+    def _build_banner(self):
+        banner = QFrame()
+        banner.setObjectName("banner")
+        text = QLabel(t("Candle is free and has no ads. If it helps you write, you can support it with a donation."))
+        text.setWordWrap(True)
+        donate = QPushButton(t("Support Candle") + " ♥")
+        donate.setObjectName("primary")
+        donate.clicked.connect(self._banner_donate)
+        later = QToolButton()
+        later.setText("×")
+        later.setToolTip(t("Not now"))
+        later.clicked.connect(self._banner_close)
+        row = QHBoxLayout(banner)
+        row.setContentsMargins(16, 6, 8, 6)
+        row.addWidget(text, 1)
+        row.addWidget(donate)
+        row.addWidget(later)
+        banner.hide()
+        return banner
+
+    def _update_banner(self):
+        expanded = self.full_view or self.focus_mode
+        self.banner.setVisible(self.usage.banner_due() and not expanded)
+
+    def usage_minute(self):
+        """Another minute of writing (from usage.Tracker)."""
+        if not self.banner.isVisible():
+            self._update_banner()
+
+    def _banner_close(self):
+        self.usage.banner_closed()
+        self._update_banner()
+
+    def _banner_donate(self):
+        self._banner_close()
+        self.show_about()
+
 
 def resolve_theme(app, key):
     if key == "system":
@@ -834,6 +932,8 @@ def main(argv=None):
 
     window = MainWindow()
     window.show()
+    QTimer.singleShot(1500, window.ask_usage_consent)
+    QTimer.singleShot(10_000, window.tracker.send)
     if len(argv) > 1 and Path(argv[1]).exists():
         window.open_project(argv[1])
     return app.exec()

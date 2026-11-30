@@ -605,5 +605,12 @@
  "You've used this month's {editor_monthly} messages with Lighter. They renew on the 1st.": "今月の Lighter とのメッセージ {editor_monthly} 件を使い切りました。毎月 1 日にリセットされます。",
  "“{x1}” isn't an email address.": "「{x1}」はメールアドレスではありません。",
  "&Account": "アカウント(&A)",
- "e.g. 1888-08-31 03:40": "例：1888-08-31 03:40"
+ "e.g. 1888-08-31 03:40": "例：1888-08-31 03:40",
+ "Help improve Candle": "Candle の改善にご協力ください",
+ "May Candle send anonymous usage statistics? For each day you use it, it tells the Candle service how many minutes you spent writing and how many words you added, with Candle's version and your system. Never your name, your files or a word of your writing. You can change your mind at any time in Help → Share anonymous usage statistics. <a href='{url}'>Privacy policy</a>": "Candle から匿名の利用統計を送信してもよいですか？ 使った日ごとに、何分間執筆し、何語追加したかを、Candle のバージョンとお使いのシステムとともに Candle のサービスに伝えます。お名前、ファイル、書いた文章は一語たりとも送りません。「ヘルプ → 匿名の利用統計を共有」でいつでも変更できます。<a href='{url}'>プライバシーポリシー</a>",
+ "Share statistics": "統計を共有する",
+ "Don't share": "共有しない",
+ "Candle is free and has no ads. If it helps you write, you can support it with a donation.": "Candle は無料で広告もありません。執筆の役に立っているなら、寄付で支援していただけます。",
+ "Not now": "今はしない",
+ "Share anonymous &usage statistics": "匿名の利用統計を共有(&U)"
 }
