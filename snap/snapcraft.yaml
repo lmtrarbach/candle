@@ -32,6 +32,11 @@ parts:
   candle:
     plugin: python
     source: .
+    # The gnome extension puts the GNOME SDK's Python packages (with an old pip) on
+    # PYTHONPATH, ahead of the part's virtualenv: the newer pip the plugin installs
+    # there then fails to start ("cannot import name 'cli'"). The venv needs none of them.
+    build-environment:
+      - PYTHONPATH: ""
     override-pull: |
       craftctl default
       craftctl set version="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' candle/__init__.py)"
