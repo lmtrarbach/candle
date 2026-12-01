@@ -60,16 +60,20 @@ Analysis of chapters, characters, locations and strands
 Export to EPUB, PDF, DOCX, ODT, Markdown, HTML and text
 Automatic saving and backups; your files stay on your computer
 Light and dark themes
-Free and open source, with no accounts or ads
+Free and open source, with no ads; an account is optional
 
 ## Search terms (up to 7)
+
+Only words about writing: no other companies' product names (the Store refused
+"PDF" and "Word", policy 10.1.3), at most seven.
 
 novel, writing, book, author, fiction, manuscript, story
 
 ## Other fields
 
 - **Category:** Productivity
-- **Privacy policy URL:** https://github.com/lmtrarbach/candle/blob/main/PRIVACY.md
+- **Privacy policy URL:** https://candlewriter.com/privacy (the Store didn't accept the GitHub page; the
+  page is PRIVACY.md, served by Candle Premium from a copy in `server/app/resources/privacy.md`)
 - **Website:** https://github.com/lmtrarbach/candle
 - **Support contact:** https://github.com/lmtrarbach/candle/issues
 - **Copyright and trademark info:** © 2026 Luthiano Trarbach. Licensed under GPL-3.0.
@@ -79,6 +83,15 @@ novel, writing, book, author, fiction, manuscript, story
 ## Age rating questionnaire (Properties → Age ratings)
 
 Candle has no violence, sexual content, gambling, drugs or crude humour of its
-own. It has no user-to-user communication or sharing, no purchases, does not
-collect or share personal information, and does not access the internet. The
-expected rating is **Everyone / PEGI 3**.
+own, and no user-to-user communication. Answer the questionnaire as it is now:
+
+- **Internet:** yes. Candle Premium (optional sign-in, cloud backups) and, only
+  if the writer agrees, anonymous usage statistics.
+- **Personal information:** collected and transmitted, not shared with other
+  users: the email address of a Premium account, and anonymous usage counts.
+  So in **Properties**, "Does this product access, collect or transmit personal
+  information?" is **Yes**, which needs the privacy policy URL above.
+- **Purchases:** Candle Premium is a subscription, bought on a Stripe page in
+  the browser, not in the app.
+
+The expected rating is still **Everyone / PEGI 3**.
