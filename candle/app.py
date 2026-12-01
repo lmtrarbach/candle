@@ -30,7 +30,7 @@ EXTENSION = ".candle"
 FILE_FILTER = t("Candle projects ({pattern})", pattern=f"*{EXTENSION}")
 MAX_RECENT = 8
 ICON = Path(__file__).parent / "resources" / "candle.png"
-PRIVACY_URL = "https://github.com/lmtrarbach/candle/blob/main/PRIVACY.md"
+PRIVACY_URL = "https://candlewriter.com/privacy"
 
 THEMES = {
     "light": {

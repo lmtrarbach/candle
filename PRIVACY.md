@@ -1,6 +1,6 @@
 # Candle privacy policy
 
-*Last updated: 30 November 2026*
+*Last updated: 1 December 2026*
 
 Candle (also published as "Candle Writer") is a novel-writing app. This policy
 covers every version of it: the Microsoft Store, Snap Store, GitHub downloads
@@ -154,9 +154,10 @@ review pages, where your writing is.
 
 ## Changes to this policy
 
-If this policy ever changes, the new version will be published at
-<https://github.com/lmtrarbach/candle/blob/main/PRIVACY.md>, and its history is
-public in the repository.
+This policy is published at <https://candlewriter.com/privacy>. If it ever
+changes, the new version is published there and at
+<https://github.com/lmtrarbach/candle/blob/main/PRIVACY.md>, where its history
+is public in the repository.
 
 ## Contact
 
